@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .table-container {
+        background: white;
+        padding: 25px;
+        border-radius: 14px;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    .page-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #1a2b5d;
+    }
+
+    .table-custom thead tr {
+        background-color: #eaf1ff;
+        color: #1a2b5d;
+        border-bottom: 2px solid #cbd9ff;
+    }
+
+    .table-custom tbody tr:hover {
+        background: #f6f9ff;
+    }
+
+    .btn-rounded { border-radius: 8px; font-weight: 600; }
+
+    .btn-action {
+        padding: 5px 10px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+    }
+
+    .btn-delete { background: #dc3545; color:white; }
+    .btn-delete:hover { background:#bb2d3b; }
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="page-title">Orders</h2>
+
+    <a href="{{ url_for('orders_add') }}" class="btn btn-success btn-rounded">
+        <i class="bi bi-plus-circle"></i> Add Order
+    </a>
+</div>
+
+<div class="table-container">
+    <table class="table table-hover table-custom align-middle">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Subtotal</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th class="text-center" style="width:120px;">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for o in orders %}
+            <tr>
+                <td>{{ o.order_id }}</td>
+                <td>{{ o.customer_name }}</td>
+                <td>{{ o.order_date }}</td>
+                <td>{{ o.subtotal }}</td>
+                <td>{{ o.total_amount }}</td>
+                <td>{{ o.payment_mode }}</td>
+                <td>{{ o.delivery_status }}</td>
+
+                <td class="text-center">
+                    <form action="{{ url_for('orders_delete', oid=o.order_id) }}"
+                          method="POST" style="display:inline;">
+                        <button class="btn btn-delete btn-action"
+                                onclick="return confirm('Delete this order?');">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+                </td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+</div>
+
+{% endblock %}

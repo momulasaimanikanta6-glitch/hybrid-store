@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .hero-section {
+        height: 85vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+
+        /* Beautiful subtle gradient */
+        background: linear-gradient(135deg, #e8f0ff, #d2e4ff, #b3d1ff);
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .hero-title {
+        font-size: 3rem;
+        font-weight: 700;
+        color: #3963b0;
+    }
+
+    .hero-sub {
+        font-size: 1.25rem;
+        color: #0059ff;
+    }
+</style>
+
+<div class="hero-section mt-4">
+    <div>
+        <h1 class="hero-title mb-3">
+            Welcome to Hybrid Store Management
+        </h1>
+
+        <p class="hero-sub mb-4">
+            Manage customers, products, orders, inventory, and users.
+        </p>
+
+        <a href="{{ url_for('dashboard') }}" 
+           class="btn btn-primary btn-lg px-4 py-2">
+            Go to Dashboard
+        </a>
+    </div>
+</div>
+
+{% endblock %}

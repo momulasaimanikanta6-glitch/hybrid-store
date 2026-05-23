@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.form-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    max-width: 600px;
+    margin: auto;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.page-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #1a2b5d;
+}
+</style>
+
+<h2 class="text-center page-title mb-4">Add User</h2>
+
+<div class="form-card">
+
+    <form method="POST">
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Username</label>
+            <input name="username" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Password</label>
+            <input name="password" type="text" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Role</label>
+            <select name="role" class="form-control">
+                <option>Admin</option>
+                <option selected>Customer</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Email</label>
+            <input name="email" type="email" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Phone</label>
+            <input name="phone" class="form-control">
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a href="{{ url_for('users_list') }}" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Back
+            </a>
+
+            <button class="btn btn-success">
+                <i class="bi bi-check-lg"></i> Save User
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

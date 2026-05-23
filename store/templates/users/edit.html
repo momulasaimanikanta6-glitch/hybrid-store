@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.form-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 600px;
+    margin: auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.page-title { font-size:2rem; font-weight:700; color:#1a2b5d; }
+</style>
+
+<h2 class="text-center page-title mb-4">Edit User</h2>
+
+<div class="form-card">
+    <form method="POST">
+
+        <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input name="username" class="form-control" value="{{ user.username }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input name="password" type="text" class="form-control" value="{{ user.password }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Role</label>
+            <select name="role" class="form-control">
+                <option {% if user.role=='Admin' %}selected{% endif %}>Admin</option>
+                <option {% if user.role=='Customer' %}selected{% endif %}>Customer</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input name="email" class="form-control" value="{{ user.email }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Phone</label>
+            <input name="phone" class="form-control" value="{{ user.phone }}">
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a href="{{ url_for('users_list') }}" class="btn btn-secondary">Cancel</a>
+            <button class="btn btn-primary">Update User</button>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

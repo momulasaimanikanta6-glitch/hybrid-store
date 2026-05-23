@@ -1,0 +1,50 @@
+/* Soft card styling */
+.card-soft {
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* Cleaner tables */
+.table-custom thead tr {
+    background: #eaf1ff;
+    color: #1a2b5d;
+    border-bottom: 2px solid #cbd9ff;
+}
+
+.table-custom tbody tr:hover {
+    background: #f6f9ff;
+}
+
+/* Page titles */
+.page-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #1a2b5d;
+}
+
+/* Buttons */
+.btn-rounded {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* Table action buttons */
+.btn-action {
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.btn-edit {
+    background: #0d6efd;
+    color: white;
+}
+
+.btn-delete {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-edit:hover { background: #0b5ed7; }
+.btn-delete:hover { background: #bb2d3b; }

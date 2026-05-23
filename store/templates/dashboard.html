@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .dashboard-container {
+        min-height: 85vh;
+        padding: 30px;
+        border-radius: 20px;
+
+        /* Matching gradient style */
+        background: linear-gradient(135deg, #e8f0ff, #d2e4ff, #b3d1ff);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .dashboard-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #0b2c6a;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .dashboard-card {
+        width: 250px;
+        border-radius: 16px;
+        padding: 20px;
+        text-align: center;
+        background: white;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: all 0.2s ease-in-out;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    .dashboard-card-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #0b2c6a;
+        margin-bottom: 8px;
+    }
+
+    .dashboard-card-text {
+        font-size: 0.9rem;
+        color: #4d648d;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="dashboard-container mt-4 d-flex flex-column align-items-center">
+
+    <h1 class="dashboard-title">Admin Dashboard</h1>
+
+    <div class="d-flex flex-wrap justify-content-center gap-4 mt-3">
+
+        <!-- Customers -->
+        <div class="dashboard-card">
+            <div class="dashboard-card-title">Customers</div>
+            <div class="dashboard-card-text">Manage customer records.</div>
+            <a href="{{ url_for('customers_list') }}" class="btn btn-primary w-100">Open</a>
+        </div>
+
+        <!-- Products -->
+        <div class="dashboard-card">
+            <div class="dashboard-card-title">Products</div>
+            <div class="dashboard-card-text">View and manage product data.</div>
+            <a href="{{ url_for('products_list') }}" class="btn btn-primary w-100">Open</a>
+        </div>
+
+        <!-- Orders -->
+        <div class="dashboard-card">
+            <div class="dashboard-card-title">Orders</div>
+            <div class="dashboard-card-text">Track and manage orders.</div>
+            <a href="{{ url_for('orders_list') }}" class="btn btn-primary w-100">Open</a>
+        </div>
+
+        <!-- Users -->
+        <div class="dashboard-card">
+            <div class="dashboard-card-title">Users</div>
+            <div class="dashboard-card-text">System user accounts.</div>
+            <a href="{{ url_for('users_list') }}" class="btn btn-primary w-100">Open</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
